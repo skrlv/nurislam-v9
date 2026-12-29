@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ecdbc7">
+  <title>Аренда авто в Дагестане · Нурислам Магомедов</title>
+  <meta name="description" content="Выберите Rolls-Royce или Mercedes-Benz на день или дольше, посмотрите салон и запросите стоимость аренды. Для свадьбы можно собрать свой кортеж.">
+<meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Нурислам Магомедов · Аренда авто в Дагестане">
+  <meta property="og:description" content="Выберите автомобиль, посмотрите салон и укажите даты поездки. Для свадьбы можно собрать свой кортеж.">
+  <meta property="og:url" content="https://skrlv.github.io/nurislam-v9/">
+  <meta property="og:image" content="https://skrlv.github.io/nurislam-v9/preview.jpg">
+  <meta property="og:image:alt" content="Mercedes-Benz W223 на берегу моря">
+  <link rel="icon" href="./mark.svg">
+  <link rel="preload" as="image" href="./web/scene/desktop.webp" media="(min-width:960px), (min-width:761px) and (orientation:landscape)" fetchpriority="high">
+  <link rel="preload" as="image" href="./web/scene/mobile.webp" media="(max-width:760.98px), (max-width:959.98px) and (orientation:portrait)" fetchpriority="high">
+  <link rel="preload" as="image" href="./web/cars/w223.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="./web/scene/stone.webp">
+  <link rel="preload" as="font" href="./fonts/onest-cyrillic.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="./fonts/onest-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="./fonts/anton.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./web/layers.css">
+  <link rel="stylesheet" href="./sheets.css">
+  <link rel="stylesheet" href="./order.css">
+  <link rel="modulepreload" href="./fleet.js">
+  <link rel="modulepreload" href="./calendar.js">
+  <link rel="modulepreload" href="./order.js">
+  <link rel="modulepreload" href="./stories.js">
+  <link rel="preload" as="image" href="./web/keys/w223.webp">
+  <link rel="preload" as="image" href="./web/keys/strap.webp">
+  <link rel="preload" as="image" href="./web/keys/ghost.webp">
+  <link rel="preload" as="image" href="./web/keys/maybach.webp">
+  <link rel="preload" as="image" href="./web/keys/w221.webp">
+  <link rel="preload" as="image" href="./web/keys/w222.webp">
+  <link rel="preload" as="image" href="./web/keys/vclass.webp">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <main class="nm" data-car="w223">
+    <section class="scene" aria-label="Аренда авто в Дагестане">
+      <header class="mast">
+        <div class="identity">
+          <svg aria-hidden="true" viewBox="0 0 66 36" fill="currentColor">
+            <path d="M0 36V0h6.5l22 23V0h6.8l11.2 13L58 0h7v36h-7.5V12L46.3 24.4 36 12.2V36h-7.1L7.3 13v23Z"/>
+          </svg>
+          Нурислам Магомедов
+        </div>
+        <nav aria-label="Об аренде">
+          <button data-page="terms">Условия аренды</button>
+          <button data-page="weddings">Свадьбы и кортежи</button>
+          <button data-page="contact">Связаться</button>
+        </nav>
+        <button data-page="menu" aria-haspopup="dialog">Меню</button>
+      </header>
+      <div class="copy">
+        <p>Аренда авто в Дагестане</p>
+        <h1 aria-live="polite" aria-atomic="true">
+          <span class="brand">Mercedes-Benz</span>
+          <span class="model"><span class="prefix">W</span>223</span>
+        </h1>
+        <p class="term">На день или дольше</p>
+      </div>
+      <div class="garage">
+        <div class="car" data-car="w223">
+          <i class="cast" aria-hidden="true"></i>
+          <i class="contact" aria-hidden="true"></i>
+          <img class="bodywork" src="./web/cars/w223.webp" width="1920" height="819" alt="Mercedes-Benz W223" fetchpriority="high" draggable="false">
+        </div>
+      </div>
+      <button id="salon" aria-haspopup="dialog"><img src="./steering.svg" width="42" height="42" alt="">Смотреть салон</button>
+      <output id="load-error" role="status"></output>
+    </section>
+    <div class="stone">
+      <section class="chooser" aria-labelledby="choose">
+        <h2 id="choose">Выберите ключ</h2>
+        <div class="keys"></div>
+      </section>
+      <section class="dates" aria-label="Срок аренды">
+        <div class="period">
+          <button id="pickup" aria-haspopup="dialog"><span>Получение</span><time></time></button>
+          <button id="return" aria-haspopup="dialog"><span>Возврат</span><time></time></button>
+        </div>
+        <button id="quote" class="primary" aria-haspopup="dialog">Узнать стоимость</button>
+      </section>
+    </div>
+  </main>
+  <dialog class="sheet" id="menu" aria-labelledby="menu-title">
+    <div class="sheet-head"><h2 id="menu-title">Меню</h2><button data-close>Закрыть</button></div>
+    <nav aria-label="Разделы"></nav>
+  </dialog>
+  <dialog class="sheet" id="terms" aria-labelledby="terms-title">
+    <div class="sheet-head"><h2 id="terms-title">Условия аренды</h2><button data-close>Закрыть</button></div>
+    <p>Выберите автомобиль и даты от одних суток. Нурислам уточнит, свободна ли машина, и назовёт стоимость. Заявка сама по себе не закрепляет даты.</p>
+    <dl>
+      <dt>Документы, возраст и стаж</dt>
+      <dd>Уточните у Нурислама, какие документы взять с собой и есть ли требования к водителю для выбранной машины.</dd>
+      <dt>Залог и пробег</dt>
+      <dd>До поездки узнайте, нужен ли залог, когда его вернут и сколько километров входит в стоимость.</dd>
+      <dt>Получение и возврат</dt>
+      <dd>Укажите удобное время и место в комментарии к заявке. Даты на сайте указаны по времени Дагестана.</dd>
+    </dl>
+    <button class="primary" data-page="contact">Уточнить условия</button>
+  </dialog>
+  <dialog class="sheet" id="contact" aria-labelledby="contact-title">
+    <div class="sheet-head"><h2 id="contact-title">Связаться</h2><button data-close>Закрыть</button></div>
+    <p>Нурислам Магомедов</p>
+    <div class="contact-list">
+      <a href="tel:+79285555500">+7 928 555-55-00</a>
+      <a id="whatsapp" href="https://wa.me/79285555500" rel="noopener noreferrer" target="_blank">WhatsApp</a>
+      <a href="https://www.instagram.com/nurislam.magomedow" rel="noopener noreferrer" target="_blank">Instagram</a>
+      <button data-page="about">О Нурисламе</button>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="calendar" aria-labelledby="cal-title">
+    <div class="sheet-head"><h2 id="cal-title">Даты аренды</h2><button data-close>Закрыть</button></div>
+    <div class="cal-fields">
+      <button data-end="0">Получение<time></time></button>
+      <button data-end="1">Возврат<time></time></button>
+    </div>
+    <div class="month-head">
+      <button id="prevMonth" aria-label="Предыдущий месяц"></button>
+      <strong aria-live="polite"></strong>
+      <button id="nextMonth" aria-label="Следующий месяц"></button>
+    </div>
+    <div class="week" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+    <div class="days"></div>
+    <p id="cal-help" role="status"></p>
+    <button id="apply" class="primary">Применить</button>
+  </dialog>
+  <dialog id="gallery" aria-labelledby="gallery-title">
+    <div class="sheet-head"><h2 id="gallery-title"></h2><button data-close>Закрыть</button></div>
+    <div class="photo-view" tabindex="0" role="group" aria-label="Просмотр фотографий"></div>
+    <div class="photo-options"></div>
+    <footer>
+      <div class="photo-meta" aria-live="polite"></div>
+      <div class="controls"><button id="previous">Назад</button><button id="enlarge">Ближе</button><button id="next">Дальше</button></div>
+    </footer>
+  </dialog>
+</body>
+</html>

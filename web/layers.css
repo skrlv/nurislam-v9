@@ -1,0 +1,178 @@
+@font-face{font-family:Onest;src:url(../fonts/onest-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Onest;src:url(../fonts/onest-cyrillic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0400-052F,U+20BD,U+2116}
+@font-face{font-family:Anton;src:url(../fonts/anton.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--ink:#080705;--cream:#fbf6ef;--line:#20140b46;--ease:cubic-bezier(.22,.72,.25,1);
+  color-scheme:light;background:#e9d7c5;color:var(--ink);font:450 16px/1.4 Onest,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%;font-synthesis:none}
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+button,input,textarea,select,a{color:inherit;font:inherit;letter-spacing:inherit}
+button{appearance:none;border:none;padding:0;background:none;border-radius:0}
+button,a{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{text-underline-offset:.19em}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #9e3e00;outline-offset:2px}
+.nm{max-width:2560px;margin:auto;container-type:inline-size}
+.scene{height:clamp(36.13cqw,100svh - 20.0893cqw,43.87755cqw);position:relative;overflow:hidden;background:#efdbbf url(scene/desktop.webp) center/cover no-repeat}
+.mast,.identity,.mast nav,#salon{display:flex;align-items:center}
+.mast{position:absolute;inset:3.48% 2.75% auto 3.55%;justify-content:space-between;z-index:3;letter-spacing:-.036em;font-size:1.7cqw;font-weight:487;line-height:1}
+.identity svg{width:4.04cqw;margin-right:1.5cqw}
+.mast nav{gap:3.28cqw;font-size:1.385cqw;letter-spacing:-.027em;font-weight:425}
+.mast [data-page="menu"]{display:none}
+.mast button,#salon{position:relative}
+.mast button::after,#salon::after{content:"";position:absolute;inset:-.5em -.25em}
+.copy{position:absolute;left:4.12%;top:19%;line-height:1.1;z-index:1;pointer-events:none}
+.copy>p:first-child{text-transform:uppercase;letter-spacing:.238em;font-size:1.46cqw;font-weight:675;margin-left:.14cqw}
+.copy h1{line-height:1;white-space:nowrap;font-weight:500}
+.brand{display:block;font-size:4.2cqw;letter-spacing:-.021em;margin-top:1.21cqw;font-weight:480}
+.model{display:block;color:#000;font:400 10.9cqw/1 Anton,Impact,sans-serif;transform:scaleX(1.09);transform-origin:left;letter-spacing:-.01em;margin:-.03cqw 0 .15cqw -.38cqw}
+.prefix{display:inline-block;font:900 13.23cqw/0 Onest,Arial,sans-serif;transform:scaleX(.735);transform-origin:left;margin-right:-.26em;letter-spacing:0}
+.term{font-weight:460;font-size:2.04cqw;letter-spacing:-.023em;margin-left:.1cqw}
+[data-car="maybach"] .model,[data-car="vclass"] .model,[data-car="ghost"] .model{
+  font:900 9.58cqw/1 Onest,sans-serif;letter-spacing:-.065em;margin:.11cqw 0 .48cqw -.27cqw;transform:scaleX(.92)}
+[data-car="maybach"] .model{font-size:7.64cqw;transform:scaleX(.849)}
+[data-car="vclass"] .model{font-size:8.45cqw;transform:scaleX(.87)}
+#salon{position:absolute;top:72.6%;left:4.15%;transform:translateY(-50%);gap:.85cqw;font-size:1.41cqw;letter-spacing:-.037em;font-weight:445;line-height:1}
+#salon img{width:2.72cqw;height:auto}
+#load-error:not(:empty){position:absolute;bottom:1em;left:4%;padding:.5em 1em;background:var(--cream)}
+/* Масштаб кузова и положение пятна контакта зависят от конкретного PNG. */
+.car{position:absolute;width:57.3%;left:32.7%;bottom:9.55%;--ground:95.1%;--rear:84.1%;--front:91%}
+.car[data-car="ghost"]{width:60.1%;left:31.2%;bottom:10.55%;--ground:97.6%;--rear:89.4%;--front:95.5%}
+.car[data-car="maybach"]{width:58%;left:32.9%;bottom:10.25%;--ground:96.7%;--rear:86.6%;--front:93.2%}
+.car[data-car="w221"]{bottom:10.5%;--ground:97.3%;--rear:89.1%;--front:95.1%}
+.car[data-car="w222"]{bottom:10.3%;--ground:96.8%;--rear:87.2%;--front:93.3%}
+.car[data-car="vclass"]{width:52.4%;left:36.3%;bottom:8.2%;--ground:93.8%;--rear:86%;--front:91.9%}
+.bodywork{height:auto;position:relative;width:100%;display:block;z-index:1}
+.cast,.contact{display:block;pointer-events:none;position:absolute;inset:0}
+.cast::before{content:"";position:absolute;width:111%;height:17.8%;left:-44%;top:calc(var(--ground) - 17.6%);background:linear-gradient(98deg,#1d182389 5%,#15101caa 31%,#0b070aea 65%);border-radius:55% 33% 41% 55% / 65% 43% 47% 40%;transform:skewX(-26deg);filter:blur(.085cqw)}
+.contact{filter:blur(.16cqw)}
+.contact::before{content:"";position:absolute;inset:0;background:#080607;clip-path:polygon(4% 78%,79% 72%,91.8% var(--rear),88% calc(var(--rear) + .45%),80% calc(var(--rear) + .5%),66% calc(var(--ground) - 6%),53% calc(var(--ground) + .24%),44% calc(var(--ground) + .68%),15% calc(var(--front) + .4%),9% calc(var(--front) + .43%))}
+/* Камень, ключи, съёмный ремешок. */
+.stone{background:#ecd9c2 url(scene/stone.webp) center/cover;height:20.0893cqw;position:relative;box-shadow:inset 0 1px #fff9}
+.chooser{width:66.4%;position:relative;height:100%}
+.chooser h2{font-size:1.96cqw;font-weight:700;letter-spacing:-.05em;line-height:1;position:absolute;left:4.9%;top:4.45%}
+/* Дополнительная плотность под шинами. Тень уходит влево вместе с кузовом. */
+.car::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 8% 1.8% at 49% var(--ground),#090605e0,transparent),
+    radial-gradient(ellipse 6% 1.5% at 86% var(--rear),#090605da,transparent),
+    radial-gradient(ellipse 5.8% 1.8% at 13% var(--front),#090605cc,transparent)}
+.stone{min-height:calc(100svh - 43.87755cqw)}
+.chooser{height:20.0893cqw}
+.chooser h2{font-weight:742;letter-spacing:-.045em;top:5.25%}
+.keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:absolute;inset:17.65% 4.65% 6.2% 6.3%}
+.keys button{position:relative;min-width:0}
+.object{position:absolute;top:0;left:50%;width:7.68cqw;transform:translateX(-50%);transition:transform .2s var(--ease);pointer-events:none}
+.fob,.strap{display:block;width:100%;height:auto;position:relative;user-select:none;filter:drop-shadow(-.11cqw .18cqw .16cqw #190d01ab) drop-shadow(-1.32cqw 1.08cqw .44cqw #2b1a0d77)}
+.strap{position:absolute;width:109%;top:-23.7%;left:24%;filter:drop-shadow(-.25cqw .4cqw .25cqw #2c0b0177)}
+[data-slug="vclass"] .strap{transform:scaleX(-1);left:-40%}
+[data-slug="ghost"] .strap,[data-slug="maybach"] .strap{width:67%;left:63%;top:1.25%;transform-origin:13% 79%;transform:rotate(17deg)}
+.caption{position:absolute;left:0;width:100%;bottom:7.85%;line-height:1.12;font-size:1.4cqw;letter-spacing:-.04em;white-space:nowrap;font-weight:472}
+.caption::after{content:"";position:absolute;left:24%;width:52%;height:.27cqw;bottom:-.55cqw;background:#ec7316;transform:scaleX(0);transition:transform .18s var(--ease)}
+[aria-pressed="true"] .caption::after{transform:scaleX(1)}
+.dates{position:absolute;top:1.85cqw;height:16.1cqw;left:66.4%;right:0;border-left:1px solid var(--line);padding:1.79cqw 2.35cqw 0 2.12cqw}
+.period{display:grid;grid-template-columns:1.23fr 1fr}
+.period button{text-align:left;padding-left:.48cqw;font-weight:465;letter-spacing:-.035em;font-size:1.39cqw;line-height:1.22;min-width:0}
+.period time{display:block;white-space:nowrap;letter-spacing:-.038em;font-size:3.04cqw;line-height:1.16;margin:.22cqw 0 0 -.02em}
+.period time.medium{font-size:2.58cqw;line-height:3.48cqw}
+.period time.long{font-size:2.15cqw;line-height:3.48cqw}
+.primary{display:grid;place-items:center;background:#030303;color:white;letter-spacing:-.024em;font-weight:500;width:100%;min-height:48px;transition:background-color .16s}
+#quote{min-height:0;height:4.52cqw;position:absolute;bottom:2.52cqw;left:2.12cqw;right:2.35cqw;width:auto;font-size:1.885cqw;letter-spacing:-.011em;font-weight:445}
+@media(hover:hover){
+  .mast button:hover,#salon:hover,.period button:hover span{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+  .keys button:hover .object{transform:translate(-50%,-3%) rotate(-1.7deg)}
+  .fob{transition:filter .19s ease}
+  .keys button:hover .fob{filter:drop-shadow(-.15cqw .35cqw .23cqw #190d0199) drop-shadow(-1.45cqw 1.45cqw .52cqw #2b1a0d66)}
+  .primary:hover{background:#27221e}
+}
+.keys button:active .object{transform:translate(-50%,1%);transition-duration:.095s}
+@media(min-width:761px) and (min-aspect-ratio:163/100){
+  .copy{top:15%}
+  #salon{top:74.8%}
+}
+@media(max-width:760.98px), (max-width:959.98px) and (orientation:portrait){
+  .scene{height:108.0132cqw;background-image:url(scene/mobile.webp)}
+  .mast{inset:2.74% 4.15% auto 4.8%;font-size:max(12px,3.37cqw);letter-spacing:-.026em}
+  .identity svg{width:7.35cqw;margin-right:2.95cqw}
+  .mast nav{display:none}
+  .mast [data-page="menu"]{display:block;font-size:max(15px,3.65cqw)}
+  .mast button::after{inset:-12px -8px}
+  .copy{top:13.23%;left:5.12%}
+  .copy>p:first-child{font-size:2.97cqw;letter-spacing:.26em;margin-left:.3cqw}
+  .brand{font-size:7.45cqw;margin-top:2.62cqw;letter-spacing:-.033em;font-weight:525}
+  .model{font-size:19.35cqw;transform:scaleX(1.06);margin:.24cqw 0 .61cqw -.05cqw}
+  .prefix{font-size:23.35cqw}
+  .term{font-size:3.94cqw;letter-spacing:-.021em}
+  [data-car="maybach"] .model,[data-car="ghost"] .model,[data-car="vclass"] .model{font-size:16.6cqw;margin-block:.8cqw 1.7cqw;transform:scaleX(.89)}
+  [data-car="maybach"] .model{font-size:15.15cqw}
+  [data-car="vclass"] .model{font-size:15.2cqw}
+  #salon{left:50%;top:92.2%;transform:translate(-50%,-50%);gap:1.92cqw;font-size:max(15px,3.64cqw);white-space:nowrap}
+  #salon img{width:6.56cqw}
+  .nm .car{width:89.7%;left:6.1%;bottom:12.92%}
+  .car[data-car="ghost"]{width:93.2%;left:4.7%;bottom:13.65%}
+  .car[data-car="maybach"]{bottom:13.6%}
+  .car[data-car="w221"],.car[data-car="w222"]{bottom:13.45%}
+  .car[data-car="vclass"]{width:83.2%;left:9.3%;bottom:12.35%}
+  .stone{height:auto;min-height:max(81.56cqw,100svh - 108.0132cqw);padding-bottom:env(safe-area-inset-bottom)}
+  .chooser{width:100%;height:41.92cqw;border-bottom:1px solid #fffb}
+  .chooser h2{font-size:max(16px,4.54cqw);left:4.7%;top:6.6%;letter-spacing:-.04em}
+  .keys{inset:23.4% 1.9% 6.2% 2.9%}
+  [data-slug="ghost"] .strap,[data-slug="maybach"] .strap{width:63%;left:60%;top:-4.2%;transform:rotate(18deg)}
+  [data-slug="w221"] .strap{width:88%;left:41%;top:-17%}
+  .object{width:14.09cqw}
+  .caption{font-size:max(11px,3.06cqw);bottom:8.25%}
+  .caption::after{height:.68cqw;bottom:-1.19cqw;width:67%;left:16.5%}
+  .fob{filter:drop-shadow(-.24cqw .4cqw .24cqw #190d019c) drop-shadow(-1.98cqw 1.7cqw .82cqw #2b1a0d73)}
+  .dates{position:relative;inset:auto;border:0;padding:4.12cqw 5.3cqw 4.92cqw;height:auto}
+  .period{grid-template-columns:1fr 1fr}
+  .period button{padding-left:3cqw;font-size:max(14px,3.48cqw)}
+  .period button+button{border-left:1px solid var(--line);padding-left:7.4cqw}
+  .period time{font-size:8.43cqw;line-height:9.65cqw;margin-top:.53cqw;letter-spacing:-.025em;font-weight:546}
+  .period time.medium{font-size:7.6cqw;line-height:9.65cqw}
+  .period time.long{font-size:6.4cqw;line-height:9.65cqw}
+  #quote{position:static;width:100%;height:max(46px,11.5cqw);font-size:max(18px,5.1cqw);margin-top:4.65cqw;font-weight:475;letter-spacing:-.017em}
+}
+@media(max-width:599px){
+  body{padding-top:env(safe-area-inset-top)}
+  /* Distribute the additional room in tall Instagram / Safari windows. */
+  .nm{--extra:clamp(0px,100svh - 189.574vw - env(safe-area-inset-top) - env(safe-area-inset-bottom),32vw)}
+  .scene{height:calc(108.0132cqw + var(--extra)*.37)}
+  .stone{min-height:calc(100svh - 108.0132cqw - var(--extra)*.37 - env(safe-area-inset-top))}
+  .chooser{height:calc(41.92cqw + var(--extra)*.135)}
+  .keys{top:calc(9.81cqw + var(--extra)*.055)}
+  .caption{font-size:max(11px,min(3.25cqw,3.06cqw + var(--extra)*.009))}
+  .dates{padding-top:calc(4.12cqw + var(--extra)*.09)}
+  .period time{margin-top:calc(.53cqw + var(--extra)*.057)}
+  #quote{margin-top:calc(4.65cqw + var(--extra)*.11);height:max(46px,11.5cqw + var(--extra)*.063)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after,dialog[open]::backdrop{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}
+}
+
+/* Narrow desktop windows and landscape tablets. */
+@media(min-width:761px) and (max-width:959.98px) and (orientation:landscape){
+  .mast{font-size:1.91cqw}
+  .mast nav{font-size:1.63cqw;gap:2.5cqw}
+  .caption{font-size:1.57cqw}
+  .period button{font-size:1.6cqw}
+  #salon{font-size:1.64cqw}
+  #quote{font-size:2.03cqw}
+}
+@media(min-width:761px) and (max-width:959.98px) and (orientation:landscape) and (max-aspect-ratio:10/7){
+  .scene{height:clamp(45cqw,100svh - 24cqw,57cqw)}
+  .stone{height:24cqw;min-height:calc(100svh - 57cqw)}
+  .chooser{height:24cqw}
+  .chooser h2{font-size:2.24cqw}
+  .object{width:8.85cqw}
+  .keys{top:19.2%}
+  .dates{height:19.8cqw;top:2.1cqw;padding-top:2.25cqw}
+  #quote{height:5.7cqw;bottom:2.3cqw}
+  .period time{margin-top:.6cqw}
+  #salon{top:68%}
+}
+/* Keep the two dissolving cars and their shadows in the scene, and isolate
+   changes to the strap from the other keys' drop shadows in WebKit. */
+.garage{position:absolute;inset:0;pointer-events:none;contain:layout paint}
+.keys button{isolation:isolate}
+@media(prefers-reduced-motion:no-preference){
+  .car,.copy{transform:translateZ(0)}
+}
